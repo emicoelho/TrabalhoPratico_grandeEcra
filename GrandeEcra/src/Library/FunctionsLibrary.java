@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-
 public class FunctionsLibrary {
 
     /**
@@ -15,9 +14,9 @@ public class FunctionsLibrary {
      * @return true or false
      * @throws FileNotFoundException
      */
-    public static boolean login(String file, String user, String password) throws FileNotFoundException {
+    public static boolean login(String path, String user, String password) throws FileNotFoundException {
 
-        File fl = new File(file);
+        File fl = new File(path);
         Scanner sc = new Scanner(fl);
 
         while (sc.hasNextLine()) {
@@ -125,6 +124,45 @@ public class FunctionsLibrary {
 
 
     /**
+     * Function that calculates the individual total revenue for each room
+     * @param path
+     * @return Array containing the total revenue for each room
+     * @throws FileNotFoundException
+     */
+    public static double[] roomsRevenue(String path) throws FileNotFoundException{
+        File file = new File(path);
+        Scanner sc = new Scanner(file);
+
+        sc.nextLine();
+
+        double mar = 0;
+        double sol = 0;
+        double terra = 0;
+
+        while (sc.hasNextLine()){
+            String currentPart = sc.nextLine();
+            String[] parts = currentPart.split(";");
+
+            if (parts[6].equals("Mar")){
+                mar += Double.parseDouble(parts[10]);
+            }
+
+            if (parts[6].equals("Sol")){
+                sol += Double.parseDouble(parts[10]);
+            }
+
+            if (parts[6].equals("Terra")){
+                terra += Double.parseDouble(parts[10]);
+            }
+        }
+
+        return new double[]{mar, sol, terra};
+
+    }
+
+
+
+    /**
      * Function that counts the individual total sales of tickets for each room
      * @param path
      * @return Array containing the total sales for each room
@@ -160,6 +198,175 @@ public class FunctionsLibrary {
 
         return new int[]{mar, sol, terra};
     }
+
+
+
+    /**
+     * Function that create a fake user registration and displays it in the console.
+     */
+    public static void userRegistration(){
+        Scanner input = new Scanner(System.in);
+
+        String name, cellphoneNumber, email;
+
+        System.out.print("Nome: ");
+        name = input.next();
+
+        System.out.print("Contato telefônico: ");
+        cellphoneNumber = input.next();
+
+        System.out.print("Email: ");
+        email = input.next();
+
+        System.out.println("\nCliente inserido com sucesso! ");
+
+        System.out.println("\n*-*-*-*-*-*-*-*-* DADOS DO CLIENTE *-*-*-*-*-*-*-*-*");
+
+        System.out.println(name);
+        System.out.println(cellphoneNumber);
+        System.out.println(email);
+
+    }
+
+
+    /**
+     * Function that displays all movies of the movie genre chosen by the user. Ignores the index[0] (idFilme).
+     * @param file
+     * @param filmGenre
+     * @throws FileNotFoundException
+     */
+    public static void filmResearch(String file, String filmGenre) throws FileNotFoundException {
+        File fl = new File(file);
+        Scanner sc = new Scanner(fl);
+
+        boolean found = false;
+
+        while (sc.hasNextLine()) {
+            String currentPart = sc.nextLine();
+            String[] parts = currentPart.split(";"); //Mudar o regex pra um parâmetro?
+
+            if (filmGenre.equalsIgnoreCase(parts[2])) {
+                for (int i = 1; i < parts.length; i++){
+                    System.out.print(parts[i] + " ");
+                }
+                System.out.println();
+
+                found = true;
+            }
+        }
+
+        if (found == false){
+            System.out.println("Nenhum filme encontrado neste gênero. ");
+        }
+    }
+
+
+    /**
+     * Function that counts the total number of columns in the file.
+     * @param path
+     * @return Total number of columns
+     * @throws FileNotFoundException
+     */
+    public static int totalColumnsMatrix(String path) throws FileNotFoundException{
+        File fl = new File(path);
+        Scanner sc = new Scanner(fl);
+
+        String firstLine = sc.nextLine();
+        String[] separateLine = firstLine.split(";");
+
+        return separateLine.length;
+
+    }
+
+
+    /**
+     * Function that counts the total number of lines on the matrix in the file.
+     * @param path
+     * @return Total number of lines
+     * @throws FileNotFoundException
+     */
+    public static int totalLinesMatrix(String path) throws FileNotFoundException{
+        File fl = new File(path);
+        Scanner sc = new Scanner(fl);
+
+
+        int totalLines = 0;
+
+        while (sc.hasNextLine()){
+            sc.nextLine();
+
+            totalLines++;
+        }
+
+        return totalLines;
+    }
+
+
+
+    /**
+     * Function that puts the roomMap in a matrix.
+     * @param path
+     * @return Matrix with file content
+     * @throws FileNotFoundException
+     */
+    public static String[][] roomMap(String path) throws FileNotFoundException{
+
+        int totalLines = totalLinesMatrix(path);
+        int totalColumns = totalColumnsMatrix(path);
+
+        String[][] roomMap = new String[totalLines][totalColumns];
+
+        File fl = new File(path);
+        Scanner sc = new Scanner(fl);
+
+        int roomLine = 0;
+
+        while (sc.hasNextLine()){
+            String currentLine = sc.nextLine();
+            String[] separateLine = currentLine.split(";");
+
+            for (int i = 0; i < separateLine.length; i++){
+                roomMap[roomLine][i] = separateLine[i];
+            }
+
+            roomLine++;
+        }
+
+        return roomMap;
+    }
+
+
+
+    /**
+     * Function that prints the room map in the console.
+     * @param roomMap matrix to be print
+     * @throws FileNotFoundException
+     */
+    public static void roomLayout(String[][] roomMap) throws FileNotFoundException{
+
+        for (int l = 0; l < roomMap.length; l++){
+
+            for (int c = 0; c < roomMap[l].length; c++){
+                System.out.print(roomMap[l][c] + "\t | ");
+            }
+
+            System.out.println();
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
