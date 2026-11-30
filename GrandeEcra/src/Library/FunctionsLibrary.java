@@ -304,35 +304,35 @@ public class FunctionsLibrary {
 
 
     /**
-     * Function that puts the roomMap in a matrix.
+     * Function that puts the files in a matrix.
      * @param path
      * @return Matrix with file content
      * @throws FileNotFoundException
      */
-    public static String[][] roomMap(String path) throws FileNotFoundException{
+    public static String[][] matrix(String path) throws FileNotFoundException{
 
         int totalLines = totalLinesMatrix(path);
         int totalColumns = totalColumnsMatrix(path);
 
-        String[][] roomMap = new String[totalLines][totalColumns];
+        String[][] matrix = new String[totalLines][totalColumns];
 
         File fl = new File(path);
         Scanner sc = new Scanner(fl);
 
-        int roomLine = 0;
+        int matrixLine = 0;
 
         while (sc.hasNextLine()){
             String currentLine = sc.nextLine();
             String[] separateLine = currentLine.split(";");
 
             for (int i = 0; i < separateLine.length; i++){
-                roomMap[roomLine][i] = separateLine[i];
+                matrix[matrixLine][i] = separateLine[i];
             }
 
-            roomLine++;
+            matrixLine++;
         }
 
-        return roomMap;
+        return matrix;
     }
 
 
@@ -352,6 +352,33 @@ public class FunctionsLibrary {
 
             System.out.println();
         }
+    }
+
+
+
+    public static void movieRecomendation(String[][] matrix, String age, String gender, String time, String year) {
+
+        System.out.println("Age: " + age);
+        System.out.println("Gender: " + gender);
+        System.out.println("Time: " + time);
+        System.out.println("Year: " + year);
+
+        for (int i = 0; i < matrix.length; i++){
+
+            if (matrix[i][6].equals(age)){
+                System.out.println(matrix[i][1] + "|" + matrix[i][0]);
+            }
+        }
+
+
+
+
+
+
+
+
+
+
     }
 
 

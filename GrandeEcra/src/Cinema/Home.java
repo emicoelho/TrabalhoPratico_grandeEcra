@@ -79,7 +79,7 @@ public class Home {
             System.out.println("\n1 - CONSULTAR FICHEIROS ");
             System.out.println("2 - ESTATÍSTICAS GERAIS DE VENDA ");
             System.out.println("3 - RECEITA POR SALA ");
-            System.out.println("4 - RECEITA POR FILME "); //Deixei pro final, mas fazer primeiro que os mais difíceis
+            System.out.println("4 - RECEITA POR FILME "); // Deixei pro final, mas fazer primeiro que os mais difíceis
             System.out.println("5 - TOP 3 FILMES COM MAIOR RECEITA ");//Deixar pro final
             System.out.println("6 - RESETAR A LOTAÇÃO DE UMA SALA ");//Deixar pro final
             System.out.println("0 - VOLTAR ");
@@ -158,11 +158,11 @@ public class Home {
                     break;
 
                 case 5:
-                    // CHAMAR FUNÇÃO DOS TOP 3 FILMES COM MAIOR RECEITA
+                    // TODO CHAMAR FUNÇÃO DOS TOP 3 FILMES COM MAIOR RECEITA - FINAAAAAAAAAAAAAAAAAAAAAAAAAAAL
                     break;
 
                 case 6:
-                    // CHAMAR FUNÇÃO DE RESETAR A LOTAÇÃO MÁXIMA DE UMA SALA
+                    // TODO CHAMAR FUNÇÃO DE RESETAR A LOTAÇÃO MÁXIMA DE UMA SALA - FINAAAAAAAAAAAAAAAAAAAAAAAAAAAL
                     break;
 
                 case 0:
@@ -338,7 +338,7 @@ public class Home {
 
                     switch (room){
                         case 1:
-                            String[][] roomMap = roomMap("GrandeEcra/Files/Sala_Mar.csv");
+                            String[][] roomMap = matrix("GrandeEcra/Files/Sala_Mar.csv");
 
                             roomLayout(roomMap);
 
@@ -350,15 +350,39 @@ public class Home {
                     break;
 
                 case 5:
-                    // CHAMAR FUNÇÃO DE RESERVAR BILHETES
+                    // CHAMAR FUNÇÃO DE RESERVAR BILHETES - FINAAAAAAAAAAAAAAAAAAAAAAAL
                     break;
 
                 case 6:
-                    // CHAMAR FUNÇÃO DE RECOMENDAR FILMES
+                    System.out.println("\n*-*-*-*-*-*-*-*-* RECOMENDAÇÃO DE FILMES *-*-*-*-*-*-*-*-*");
+
+                    System.out.print("Idade:");
+                    String age = input.next();
+
+                    System.out.print("Gênero preferido: ");
+                    String movieGender = input.next();
+
+                    System.out.print("Tempo disponível: ");
+                    String time = input.next();
+
+                    System.out.print("Ano mínimo de lançamento: ");
+                    String year = input.next();
+
+
+                    movieRecomendation(matrix, age, movieGender, time, year);
+
+
+
                     break;
 
                 case 7:
-                    // CHAMAR FUNÇÃO DE QUIZ CINEMATOGRÁFICO
+                    public class Quiz {
+                        public static void main(String[] args) throws FileNotFoundException{
+
+                        }
+
+
+                    }
                     break;
             }
         }while (option != 0);
