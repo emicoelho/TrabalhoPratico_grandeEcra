@@ -3,7 +3,7 @@
 +----------------------------------------------------------------------------+
 |                                                                            |
 |                             DESENVOLVIDO POR:                              |
-|                                Vitor Santos                                |
+|                           Emily Coelho Manenti                               |
 |                                                                            |
 |                     Software Developer - CESAE Digital                     |
 |                       Programacao Estruturada - Java                       |
