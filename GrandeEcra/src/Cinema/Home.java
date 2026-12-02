@@ -178,7 +178,7 @@ public class Home {
 
                 case 5:
                     top3("GrandeEcra/Files/GrandeEcra_Bilhetes.csv");
-                    break;
+
 
                 case 6:
                     System.out.println("1 - Mar ");
